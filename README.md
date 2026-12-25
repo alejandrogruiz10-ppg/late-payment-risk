@@ -1,21 +1,9 @@
-# Accounts receivable: late payment risk
+# Who is going to pay late?
 
-**Business question:** Which invoices should we follow up before they fall due?
+Which invoices should a collections team follow up before they are due? I looked at 2,466 invoices from IBM's sample data.
 
-**Tools:** Python, pandas, scikit-learn
+About one in three was paid late (35.6%). Disputed invoices were much worse: 68% late, compared with 26%.
 
-## Key findings
-- 35.6% of invoices are paid late.
-- Disputed invoices are late 68% of the time vs 26%.
-- Using only information known on the invoice date: test AUC 0.86; following up the riskiest 30% reaches 69% of late invoices.
+I also built a simple logistic regression using only what is known when the invoice is issued. Following up the 30% it ranks as riskiest reaches 69% of the late ones (test AUC 0.86).
 
-## Recommendation
-Contact high-risk customers before the due date and resolve disputes quickly.
-
-## Limitations
-Small sample dataset (2,466 invoices, 100 customers); licence listed as unknown, so the data is not redistributed.
-
-## How to run
-1. Download the data from [Kaggle](https://www.kaggle.com/datasets/hhenry/finance-factoring-ibm-late-payment-histories) into `data/`.
-2. `pip install pandas numpy matplotlib seaborn scikit-learn xgboost jupyter`
-3. Open `cobranza.ipynb` and run all cells.
+The data has only 100 customers and its licence is listed as unknown, so it is not included here. Download it from [Kaggle](https://www.kaggle.com/datasets/hhenry/finance-factoring-ibm-late-payment-histories), put the CSV in `data/`, and run `cobranza.ipynb` (pandas, scikit-learn, matplotlib, seaborn).
